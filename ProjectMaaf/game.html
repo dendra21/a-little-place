@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Game - Kiranaa</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">a little place <span>♡</span></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="things.html">Little Things</a>
+            <a href="playlist.html">Playlist</a>
+            <a href="game.html" class="active">Flower Game</a>
+            <a href="apology.html">One Last Thing</a>
+        </div>
+    </nav>
+
+    <main class="home-container">
+
+        <header class="page-heading">
+            <p class="small-label">A LITTLE FLOWER GARDEN</p>
+            <h1>Pick a <span>Flower.</span></h1>
+            <p>Pilih satu bunga untuk membuka catatan kecil.</p>
+        </header>
+
+        <div class="flower-grid">
+            <button class="flower" onclick="pickFlower(0)">🌷</button>
+            <button class="flower" onclick="pickFlower(1)">🌼</button>
+            <button class="flower" onclick="pickFlower(2)">🌸</button>
+            <button class="flower" onclick="pickFlower(3)">🌻</button>
+            <button class="flower" onclick="pickFlower(4)">🪻</button>
+            <button class="flower" onclick="pickFlower(5)">🌹</button>
+        </div>
+
+        <div class="flower-message" id="flowerMessage">
+            Pilih bunganya dulu! 🌷
+        </div>
+
+        <center>
+            <button class="main-button" onclick="resetFlowers()">
+                Pilih lagi ↻
+            </button>
+        </center>
+
+        <center>
+            <a href="apology.html" class="back-link">
+                Selanjutnya: One Last Thing →
+            </a>
+        </center>
+
+        <footer>
+            <p>pick whichever flower you like ♡</p>
+            <span>for Kiranaa · 2026</span>
+        </footer>
+
+    </main>
+
+    <script>
+        const messages = [
+            "Semoga hari ini ada hal kecil yang bikin kamu senang. 🌷",
+            "Jangan lupa istirahat kalau lagi capek, ya. 🌼",
+            "Semoga semua urusanmu berjalan lancar. 🌸",
+            "Ini bunga virtual, jadi nggak perlu disiram. 🌻",
+            "Semoga kamu menemukan sesuatu yang menyenangkan hari ini. 🪻",
+            "Terima kasih sudah meluangkan waktu melihat website ini. 🌹"
+        ];
+
+        function pickFlower(index) {
+            const box = document.getElementById("flowerMessage");
+
+            box.textContent = messages[index];
+            box.classList.remove("show");
+
+            void box.offsetWidth;
+
+            box.classList.add("show");
+        }
+
+        function resetFlowers() {
+            const box = document.getElementById("flowerMessage");
+
+            box.textContent = "Pilih bunganya dulu! 🌷";
+            box.classList.remove("show");
+        }
+    </script>
+
+</body>
+
+</html>
